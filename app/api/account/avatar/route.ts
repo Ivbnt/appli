@@ -1,6 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
-import { getCurrentSession } from "@/server/auth/session";
+import { getApiContext } from "@/server/auth/guards";
 import { rateLimit } from "@/server/auth/rate-limit";
 import { db, sql } from "@/server/db";
 import { jsonError, readUploadedFile, unauthorized } from "@/server/http";
@@ -8,8 +8,9 @@ import { processAvatar } from "@/server/media/images";
 import { fileUrl, flushFileDeletions, queueFileDeletion, storage, storageKeys } from "@/server/storage";
 
 export async function POST(request: NextRequest) {
-  const session = await getCurrentSession();
-  if (!session) return unauthorized();
+  const ctx = await getApiContext();
+  if (!ctx) return unauthorized();
+  const { session } = ctx;
   const limit = await rateLimit(`avatar:${session.user.id}`, 20, 60 * 60);
   if (!limit.allowed) return NextResponse.json({ error: "Trop de changements, réessayez plus tard." }, { status: 429 });
   try {

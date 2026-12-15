@@ -24,6 +24,10 @@ export async function loginAction(_prev: FormState, formData: FormData): Promise
   const ip = await getClientIp();
   const limit = await rateLimit(`login:ip:${ip}`, 10, 15 * 60);
   if (!limit.allowed) return { error: `Trop de tentatives. Réessayez dans ${formatRetryAfter(limit.retryAfterSeconds)}.`, values };
+  // Plafond global, indépendant de l'IP : borne une attaque par force brute distribuée
+  // (ou par en-têtes falsifiés) sur le mot de passe commun.
+  const global = await rateLimit("login:global", 60, 60 * 60);
+  if (!global.allowed) return { error: `Trop de tentatives. Réessayez dans ${formatRetryAfter(global.retryAfterSeconds)}.`, values };
 
   await ensureAccountsOnce();
   // Comparaison en temps constant (sur les empreintes, de longueur fixe).

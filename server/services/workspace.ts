@@ -16,7 +16,7 @@ export async function deleteWorkspaceContent(workspaceId: string, userId: string
     await queueFileDeletion(await collectWorkspaceFileKeys(tx, workspaceId), tx);
     for (const table of [
       "reminders", "calendar_events", "photos", "albums", "milestones", "locations", "reservations", "trips",
-      "tasks", "task_categories", "movies", "playlists", "spotify_connections", "activities",
+      "tasks", "task_categories", "movie_lists", "movies", "playlists", "spotify_connections", "activities",
       "quizzes", "user_badges",
     ]) {
       await tx.exec(sql`DELETE FROM ${sql.raw(table)} WHERE workspace_id = ${workspaceId}`);

@@ -71,6 +71,9 @@ const schema = z
     if (value.EMAIL_PROVIDER === "smtp" && !value.SMTP_URL) {
       ctx.addIssue({ code: "custom", path: ["SMTP_URL"], message: "SMTP_URL est requis avec EMAIL_PROVIDER=smtp" });
     }
+    if (value.NODE_ENV === "production" && value.APP_PASSWORD === "changez-moi") {
+      ctx.addIssue({ code: "custom", path: ["APP_PASSWORD"], message: "Remplacez le mot de passe d'exemple APP_PASSWORD avant la mise en production" });
+    }
     if (value.NODE_ENV === "production" && value.AUTH_SECRET.startsWith("dev-only")) {
       ctx.addIssue({ code: "custom", path: ["AUTH_SECRET"], message: "Générez un AUTH_SECRET unique pour la production" });
     }

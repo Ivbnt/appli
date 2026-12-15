@@ -58,6 +58,8 @@ describe("redirections", () => {
     expect(safeRedirectPath("//evil.com")).toBe("/");
     expect(safeRedirectPath("https://evil.com")).toBe("/");
     expect(safeRedirectPath("/\\evil.com")).toBe("/");
+    expect(safeRedirectPath("/\t/evil.com")).toBe("/");
+    expect(safeRedirectPath("/\u0000/evil.com")).toBe("/");
     expect(safeRedirectPath(undefined)).toBe("/");
   });
 });

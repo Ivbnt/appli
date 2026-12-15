@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getCurrentSession } from "@/server/auth/session";
-import { resolveWorkspaceContext } from "@/server/auth/guards";
+import { getApiContext } from "@/server/auth/guards";
 import { storage } from "@/server/storage";
 import { keyOwner } from "@/server/storage/keys";
 import { verifyFileUrl } from "@/server/storage/signing";
@@ -20,13 +19,13 @@ export async function GET(request: NextRequest, { params }: RouteContext<"/api/f
     return new NextResponse("Lien expiré ou invalide", { status: 403 });
   }
 
-  const session = await getCurrentSession();
-  if (!session) return new NextResponse("Non authentifié", { status: 401 });
+  // Session d'un compte autorisé (ACCOUNTS) ET rattaché à l'espace.
+  const ctx = await getApiContext();
+  if (!ctx) return new NextResponse("Non authentifié", { status: 401 });
   const owner = keyOwner(key);
-  const ctx = await resolveWorkspaceContext(session);
   const allowed =
-    (owner?.kind === "workspace" && ctx?.workspace.id === owner.id) ||
-    (owner?.kind === "user" && (owner.id === session.user.id || ctx?.members.some((m) => m.id === owner.id)));
+    (owner?.kind === "workspace" && ctx.workspace.id === owner.id) ||
+    (owner?.kind === "user" && ctx.members.some((m) => m.id === owner.id));
   if (!allowed) return new NextResponse("Accès refusé", { status: 403 });
 
   const file = await storage().get(key);

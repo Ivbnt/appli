@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { RatingDisplay } from "@/components/ui/rating";
 import { Segmented } from "@/components/ui/segmented";
 import { formatDay } from "@/lib/dates";
 import type { MovieStatus } from "@/lib/domain";
@@ -15,6 +14,7 @@ import type { Movie, MovieStats } from "@/server/services/movies";
 import { AddMovie } from "./add-movie";
 import { MovieDetails } from "./movie-details";
 import { MoviePoster } from "./movie-poster";
+import { Stars } from "./stars";
 
 function Stat({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
   return (
@@ -51,7 +51,7 @@ export function MoviesView({ initialMovies, stats, apiAvailable }: { initialMovi
     <>
       <div className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Films vus" value={stats.watched} hint={`${stats.thisYear} cette année`} />
-        <Stat label="Note moyenne" value={stats.average !== null ? <RatingDisplay value={stats.average} /> : "—"} />
+        <Stat label="Note moyenne" value={stats.average !== null ? <Stars value={stats.average} size="md" /> : "—"} />
         <Stat label="Genres favoris" value={stats.topGenres[0]?.genre ?? "—"} hint={stats.topGenres.slice(1).map((g) => g.genre).join(", ") || undefined} />
         <Stat label="Dernier film" value={stats.lastWatched?.title ?? "—"} hint={stats.lastWatched ? formatDay(stats.lastWatched.watchedAt, "medium") : undefined} />
       </div>
@@ -100,7 +100,7 @@ export function MoviesView({ initialMovies, stats, apiAvailable }: { initialMovi
                 <p className="mt-2.5 truncate text-[13px] font-medium">{movie.title}</p>
                 <p className="flex items-center gap-2 text-xs text-muted">
                   {movie.year}
-                  {movie.rating !== null && <RatingDisplay value={movie.rating} className="text-xs" />}
+                  {movie.rating !== null && <Stars value={movie.rating} size="xs" />}
                 </p>
               </button>
             </motion.li>

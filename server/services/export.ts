@@ -10,7 +10,7 @@ import { storage } from "../storage";
  */
 export async function exportWorkspace(workspaceId: string, userId: string): Promise<ReadableStream<Uint8Array>> {
   const q = <T>(query: ReturnType<typeof sql>) => db.many<T>(query);
-  const [account, workspace, members, places, categories, tasks, events, movies, reviews, trips, reservations, albums, photos, milestones, playlists, activities, quizzes, questions, answers, badges] =
+  const [account, workspace, members, places, categories, tasks, events, movies, reviews, trips, reservations, albums, photos, milestones, playlists, activities, quizzes, questions, answers, badges, movieLogs, movieLikes, movieLists, movieListItems] =
     await Promise.all([
       db.one(sql`SELECT id, name, email, email_verified_at, theme_preference, email_notifications, reminder_emails, default_reminder_minutes, created_at FROM users WHERE id = ${userId}`),
       db.one(sql`SELECT id, name, together_since, created_at FROM workspaces WHERE id = ${workspaceId}`),
@@ -34,6 +34,10 @@ export async function exportWorkspace(workspaceId: string, userId: string): Prom
       q(sql`SELECT q.* FROM quiz_questions q JOIN quizzes z ON z.id = q.quiz_id WHERE z.workspace_id = ${workspaceId}`),
       q(sql`SELECT a.* FROM quiz_answers a JOIN quiz_questions q ON q.id = a.question_id JOIN quizzes z ON z.id = q.quiz_id WHERE z.workspace_id = ${workspaceId}`),
       q(sql`SELECT b.name, ub.awarded_at FROM user_badges ub JOIN badges b ON b.id = ub.badge_id WHERE ub.workspace_id = ${workspaceId}`),
+      q(sql`SELECT * FROM movie_logs WHERE workspace_id = ${workspaceId} ORDER BY watched_on`),
+      q(sql`SELECT k.* FROM movie_likes k JOIN movies m ON m.id = k.movie_id WHERE m.workspace_id = ${workspaceId}`),
+      q(sql`SELECT * FROM movie_lists WHERE workspace_id = ${workspaceId} ORDER BY created_at`),
+      q(sql`SELECT * FROM movie_list_items WHERE workspace_id = ${workspaceId} ORDER BY list_id, position`),
     ]);
 
   const omit = <T extends object, K extends keyof T>(value: T, key: K): Omit<T, K> => {
@@ -55,6 +59,10 @@ export async function exportWorkspace(workspaceId: string, userId: string): Prom
     calendarEvents: events,
     movies,
     movieReviews: reviews,
+    movieLogs,
+    movieLikes,
+    movieLists,
+    movieListItems,
     trips,
     reservations: reservations.map(({ documentKey, ...r }) => ({ ...r, documentFile: documentKey ? documentFile(r) : null })),
     albums,

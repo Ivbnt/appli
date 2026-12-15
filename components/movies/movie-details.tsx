@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, Eye, Trash2, Undo2 } from "lucide-react";
+import { Check, ExternalLink, Eye, Trash2, Undo2 } from "lucide-react";
+import Link from "next/link";
 import * as React from "react";
 import { toast } from "sonner";
 import { useMembers, useShell } from "@/components/layout/shell-context";
@@ -11,13 +12,13 @@ import { useConfirm } from "@/components/ui/confirm";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Drawer } from "@/components/ui/drawer";
 import { Textarea } from "@/components/ui/input";
-import { RatingDisplay, RatingInput } from "@/components/ui/rating";
 import { formatDay, todayISO } from "@/lib/dates";
 import { useOnChange } from "@/lib/hooks";
 import { formatDuration } from "@/lib/utils";
 import { deleteMovieAction, reviewMovieAction, updateMovieAction } from "@/server/actions/movies";
 import type { Movie } from "@/server/services/movies";
 import { MoviePoster } from "./movie-poster";
+import { StarInput, Stars } from "./stars";
 
 export function MovieDetails({
   movie,
@@ -59,7 +60,7 @@ export function MovieDetails({
 
   const saveReview = () =>
     startTransition(async () => {
-      if (!rating) return void toast.error("Choisissez une note de 1 à 10.");
+      if (!rating) return void toast.error("Choisissez une note de ½ à 5 étoiles.");
       const result = await reviewMovieAction({ movieId: movie.id, rating, comment: comment || null });
       if (!result.ok) return void toast.error(result.error);
       onChanged(result.data);
@@ -124,7 +125,12 @@ export function MovieDetails({
               Vu {movie.watchedAt ? `le ${formatDay(movie.watchedAt, "long")}` : ""}
             </p>
           )}
-          {movie.rating !== null && <RatingDisplay value={movie.rating} className="mt-2 text-2xl" />}
+          {movie.rating !== null && <Stars value={movie.rating} size="lg" className="mt-2" />}
+          {movie.externalId && (
+            <Link href={`/movies/film/${movie.externalId}`} className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-foreground">
+              <ExternalLink className="size-3.5" /> Fiche complète, journal et listes
+            </Link>
+          )}
         </div>
       </div>
       {movie.overview && <p className="mt-5 text-sm leading-relaxed text-muted">{movie.overview}</p>}
@@ -147,7 +153,7 @@ export function MovieDetails({
                     <p className="font-medium">{member.name}</p>
                     {review ? (
                       <>
-                        <RatingDisplay value={review.rating} className="text-sm" />
+                        <Stars value={review.rating} />
                         {review.comment && <p className="mt-1 text-muted">{review.comment}</p>}
                       </>
                     ) : (
@@ -159,7 +165,7 @@ export function MovieDetails({
             })}
             <div className="rounded-xl border border-border p-3">
               <p className="mb-2 text-sm font-medium">Votre note</p>
-              <RatingInput value={rating} onChange={setRating} label="Votre note sur 10" />
+              <StarInput value={rating} onChange={setRating} />
               <Textarea value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Un mot sur le film ?" rows={2} className="mt-3" />
               <Button size="sm" className="mt-3" onClick={saveReview} loading={pending} disabled={!rating}>
                 Enregistrer mon avis
