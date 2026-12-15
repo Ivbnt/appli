@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { rateLimit } from "@/server/auth/rate-limit";
 import { LEGACY_WHO_OF_US, WHO_OF_US_CATEGORIES } from "@/lib/fun/who-of-us-data";
 import { db, sql } from "@/server/db";
-import { env } from "@/server/env";
 import { ensureAccounts, isConfiguredEmail } from "@/server/services/accounts";
 import { evaluateBadges } from "@/server/services/badges";
 import { unlockAlma } from "@/server/services/easter-egg";
@@ -84,30 +83,6 @@ describe("changement d'adresse dans ACCOUNTS", () => {
     expect((await ensureAccounts([lea!, renamed!])).workspaceId).toBe(workspaceId);
     expect((await membersOf(workspaceId)).map((m) => m.email).sort()).toEqual([lea!.email, renamed!.email].sort());
     expect(await db.count(sql`SELECT count(*) FROM trips WHERE workspace_id = ${workspaceId}`)).toBe(1);
-  });
-});
-
-describe("mot de passe commun", () => {
-  it("changer APP_PASSWORD déconnecte tous les appareils", async () => {
-    const account = testAccount("Léa Martin");
-    await ensureAccounts([account]);
-    const { id } = await db.one<{ id: string }>(sql`SELECT id FROM users WHERE email = ${account.email}`);
-    await db.exec(sql`INSERT INTO sessions (id, user_id, expires_at) VALUES (${`s-${id}`}, ${id}, now() + interval '1 day')`);
-
-    // Même mot de passe : la session reste valable.
-    await ensureAccounts([account]);
-    expect(await db.count(sql`SELECT count(*) FROM sessions WHERE user_id = ${id}`)).toBe(1);
-
-    const config = env();
-    const original = config.APP_PASSWORD;
-    try {
-      config.APP_PASSWORD = "nouveau-mot-de-passe";
-      await ensureAccounts([account]);
-      expect(await db.count(sql`SELECT count(*) FROM sessions WHERE user_id = ${id}`)).toBe(0);
-    } finally {
-      config.APP_PASSWORD = original;
-      await ensureAccounts([account]);
-    }
   });
 });
 

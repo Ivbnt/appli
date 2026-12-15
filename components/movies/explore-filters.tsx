@@ -98,7 +98,7 @@ export function ExploreFilters<L extends string, S extends string>({ q, list, ge
               );
             })}
           </div>
-          <div className="grid grid-cols-3 gap-2 lg:w-[480px]">
+          <div className="grid shrink-0 grid-cols-3 gap-2 lg:w-[480px] [&_button]:whitespace-nowrap">
             <Select
               value={genre ? String(genre) : ANY}
               onValueChange={(v) => discover({ genre: v })}

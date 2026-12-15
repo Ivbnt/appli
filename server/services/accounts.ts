@@ -1,7 +1,6 @@
 import "server-only";
 import { defaultWorkspaceName, type ConfiguredAccount } from "@/lib/accounts";
-import { hashToken } from "../auth/crypto";
-import { db, sql, type Tx } from "../db";
+import { db, sql } from "../db";
 import { env } from "../env";
 import { seedWorkspaceDefaults } from "./defaults";
 
@@ -16,7 +15,7 @@ export const isConfiguredEmail = (email: string) => configuredAccounts().some((a
  * Crée les comptes déclarés dans ACCOUNTS s'ils n'existent pas encore, puis les réunit
  * dans un même espace. Idempotent : peut être appelé à chaque démarrage.
  *
- * Il n'y a pas de mot de passe : la connexion se fait avec l'adresse e-mail seule.
+ * Chaque compte choisit son mot de passe à sa première connexion (voir loginAction).
  */
 export async function ensureAccounts(accounts: ConfiguredAccount[] = configuredAccounts()): Promise<{ workspaceId: string }> {
   return db.tx(async (tx) => {
@@ -63,20 +62,8 @@ export async function ensureAccounts(accounts: ConfiguredAccount[] = configuredA
     await tx.exec(sql`
       DELETE FROM workspace_members WHERE workspace_id = ${workspaceId} AND NOT (user_id = ANY(${ids}::uuid[]))`);
 
-    await closeSessionsIfPasswordChanged(tx);
     return { workspaceId };
   });
-}
-
-/** Si APP_PASSWORD a changé depuis le dernier démarrage, tous les appareils sont déconnectés. */
-async function closeSessionsIfPasswordChanged(tx: Tx) {
-  const fingerprint = hashToken(`app-password:${env().APP_PASSWORD}`);
-  const previous = await tx.maybe<{ value: string }>(sql`SELECT value FROM app_settings WHERE key = 'password_fingerprint'`);
-  if (previous?.value === fingerprint) return;
-  if (previous) await tx.exec(sql`DELETE FROM sessions`);
-  await tx.exec(sql`
-    INSERT INTO app_settings (key, value) VALUES ('password_fingerprint', ${fingerprint})
-    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`);
 }
 
 let ensured: { key: string; promise: Promise<unknown> } | undefined;

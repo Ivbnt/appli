@@ -3,7 +3,7 @@ import { ALICE, BRUNO, login, newUserPage, query, resetRateLimits } from "./help
 
 test.beforeEach(resetRateLimits);
 
-test("deux comptes, un mot de passe commun : espace commun et données partagées", async ({ browser }) => {
+test("deux comptes, chacun son mot de passe : espace commun et données partagées", async ({ browser }) => {
   // ── Alice se connecte et arrive directement dans l'espace commun.
   const alice = await newUserPage(browser);
   await login(alice, ALICE);
@@ -17,7 +17,7 @@ test("deux comptes, un mot de passe commun : espace commun et données partagée
   await alice.keyboard.press("Enter");
   await expect(alice.getByText(title)).toBeVisible();
 
-  // ── … que Bruno voit en se connectant avec le même mot de passe.
+  // ── … que Bruno voit en se connectant avec son propre mot de passe.
   const bruno = await newUserPage(browser);
   await login(bruno, BRUNO);
   await expect(bruno).toHaveURL(/\/$/);

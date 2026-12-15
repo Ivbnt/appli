@@ -1,0 +1,111 @@
+# Production sur le Raspberry Pi, derrière le Traefik existant (réseau externe « traefik »,
+# résolveur de certificats « le »). Aucun port n'est publié : Traefik est le seul point d'entrée.
+#
+#   docker compose -f compose.raspberry.yml up -d --build
+#
+# Secrets dans .env à côté de ce fichier (chmod 600) : ACCOUNTS, POSTGRES_PASSWORD, MOVIE_API_KEY…
+# AUTH_SECRET est généré automatiquement au premier démarrage (volume « data »).
+name: parisbordeaux
+
+x-app: &app
+  build: .
+  image: parisbordeaux-app:latest
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql://appli:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant dans .env}@db:5432/appli
+    APP_URL: https://parisbordeaux.fr
+  volumes:
+    - storage:/app/storage
+    - data:/app/data
+  networks:
+    - internal
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: appli
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant dans .env}
+      POSTGRES_DB: appli
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U appli -d appli"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  migrate:
+    <<: *app
+    command: ["node", "dist/migrate.mjs"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    <<: *app
+    networks:
+      - internal
+      - traefik
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik
+      - traefik.http.services.parisbordeaux.loadbalancer.server.port=3000
+      - traefik.http.routers.parisbordeaux.rule=Host(`parisbordeaux.fr`)
+      - traefik.http.routers.parisbordeaux.entrypoints=websecure
+      - traefik.http.routers.parisbordeaux.tls.certresolver=le
+      - traefik.http.routers.parisbordeaux.middlewares=parisbordeaux-headers
+      # Connexion (POST /login) : limite de débit en plus de celle de l'application.
+      - traefik.http.routers.parisbordeaux-login.rule=Host(`parisbordeaux.fr`) && Method(`POST`) && Path(`/login`)
+      - traefik.http.routers.parisbordeaux-login.entrypoints=websecure
+      - traefik.http.routers.parisbordeaux-login.tls.certresolver=le
+      - traefik.http.routers.parisbordeaux-login.service=parisbordeaux
+      - traefik.http.routers.parisbordeaux-login.middlewares=parisbordeaux-ratelimit,parisbordeaux-headers
+      - traefik.http.middlewares.parisbordeaux-ratelimit.ratelimit.average=10
+      - traefik.http.middlewares.parisbordeaux-ratelimit.ratelimit.period=1m
+      - traefik.http.middlewares.parisbordeaux-ratelimit.ratelimit.burst=5
+      - traefik.http.middlewares.parisbordeaux-headers.headers.stsSeconds=63072000
+      - traefik.http.middlewares.parisbordeaux-headers.headers.stsIncludeSubdomains=true
+      # www.parisbordeaux.fr → parisbordeaux.fr (certificat distinct : un www mal configuré ne bloque pas le domaine principal).
+      - traefik.http.routers.parisbordeaux-www.rule=Host(`www.parisbordeaux.fr`)
+      - traefik.http.routers.parisbordeaux-www.entrypoints=websecure
+      - traefik.http.routers.parisbordeaux-www.tls.certresolver=le
+      - traefik.http.routers.parisbordeaux-www.service=parisbordeaux
+      - traefik.http.routers.parisbordeaux-www.middlewares=parisbordeaux-www-redirect
+      - traefik.http.middlewares.parisbordeaux-www-redirect.redirectregex.regex=^https://www\.parisbordeaux\.fr/(.*)
+      - traefik.http.middlewares.parisbordeaux-www-redirect.redirectregex.replacement=https://parisbordeaux.fr/$${1}
+      - traefik.http.middlewares.parisbordeaux-www-redirect.redirectregex.permanent=true
+
+  worker:
+    <<: *app
+    command: ["node", "dist/worker.mjs"]
+    healthcheck:
+      disable: true
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+networks:
+  # Réseau privé : la base n'est jamais joignable depuis Traefik ni depuis l'extérieur.
+  internal:
+  traefik:
+    external: true
+
+volumes:
+  pgdata:
+  storage:
+  data:

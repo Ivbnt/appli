@@ -9,7 +9,9 @@ import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Field, FormError, FormSuccess } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/auth/password-input";
 import { removeAvatarAction, updateProfileAction } from "@/server/actions/account";
+import { changePasswordAction } from "@/server/actions/auth";
 
 export function ProfileForm({ name, avatarUrl }: { name: string; avatarUrl: string | null }) {
   const router = useRouter();
@@ -73,5 +75,28 @@ export function ProfileForm({ name, avatarUrl }: { name: string; avatarUrl: stri
         </Button>
       </form>
     </div>
+  );
+}
+
+/** Changement de mot de passe (les autres appareils sont déconnectés). */
+export function PasswordForm() {
+  const [state, action, pending] = useActionState(changePasswordAction, null);
+  return (
+    <form action={action} className="flex max-w-sm flex-col gap-4" noValidate key={state?.ok ? "done" : "form"}>
+      <FormError message={state?.error} />
+      <FormSuccess message={state?.ok ? state.message : undefined} />
+      <Field label="Mot de passe actuel" htmlFor="current-password" error={state?.fieldErrors?.current}>
+        <PasswordInput id="current-password" name="current" autoComplete="current-password" required />
+      </Field>
+      <Field label="Nouveau mot de passe" htmlFor="new-password" hint="10 caractères minimum." error={state?.fieldErrors?.password}>
+        <PasswordInput id="new-password" name="password" autoComplete="new-password" required />
+      </Field>
+      <Field label="Confirmer" htmlFor="confirm-password" error={state?.fieldErrors?.confirm}>
+        <PasswordInput id="confirm-password" name="confirm" autoComplete="new-password" required />
+      </Field>
+      <Button type="submit" loading={pending} className="self-start">
+        Changer le mot de passe
+      </Button>
+    </form>
   );
 }

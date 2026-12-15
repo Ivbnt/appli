@@ -1,7 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { LogoMark } from "@/components/brand/logo";
 import { AvatarStack } from "@/components/ui/avatar";
@@ -11,6 +11,22 @@ import { isActive, MAIN_NAV, SETTINGS_NAV, type NavItem } from "@/lib/navigation
 import { cn } from "@/lib/utils";
 import { useShell } from "./shell-context";
 import { UserMenu } from "./user-menu";
+
+/** Icône du lien : pulse dès le clic, le temps que la page arrive (retour visuel immédiat). */
+function NavIcon({ icon: Icon, active }: { icon: NavItem["icon"]; active: boolean }) {
+  const { pending } = useLinkStatus();
+  return (
+    <Icon
+      className={cn(
+        "size-[18px] shrink-0 transition-colors",
+        active || pending ? "text-foreground" : "text-subtle group-hover:text-foreground",
+        pending && "animate-pulse",
+      )}
+      strokeWidth={1.75}
+      aria-hidden="true"
+    />
+  );
+}
 
 function NavLink({ item, collapsed }: { item: NavItem; collapsed: boolean }) {
   const pathname = usePathname();
@@ -28,11 +44,7 @@ function NavLink({ item, collapsed }: { item: NavItem; collapsed: boolean }) {
           : "text-muted hover:bg-surface-hover/70 hover:text-foreground",
       )}
     >
-      <Icon
-        className={cn("size-[18px] shrink-0 transition-colors", active ? "text-foreground" : "text-subtle group-hover:text-foreground")}
-        strokeWidth={1.75}
-        aria-hidden="true"
-      />
+      <NavIcon icon={Icon} active={active} />
       <span className={cn(collapsed && "sr-only")}>{item.label}</span>
     </Link>
   );

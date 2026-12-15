@@ -4,7 +4,7 @@ import { build } from "esbuild";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
-const entries = { worker: "worker/index.ts", migrate: "scripts/migrate.ts", seed: "scripts/seed.ts" };
+const entries = { worker: "worker/index.ts", migrate: "scripts/migrate.ts", seed: "scripts/seed.ts", "reset-password": "scripts/reset-password.ts" };
 
 await build({
   entryPoints: Object.fromEntries(Object.entries(entries).map(([name, file]) => [name, path.join(root, file)])),
