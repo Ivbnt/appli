@@ -26,7 +26,7 @@ function render(to: string, subject: string, block: Block): EmailMessage {
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f7f7f6;padding:40px 16px"><tr><td align="center">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#ffffff;border:1px solid #ececea;border-radius:16px">
       <tr><td style="padding:36px 36px 32px">
-        <p style="margin:0 0 28px;font-size:13px;font-weight:600;letter-spacing:.02em;color:#18181b">Nous</p>
+        <p style="margin:0 0 28px;font-size:13px;font-weight:600;letter-spacing:.02em;color:#18181b">Paris-Bordeaux</p>
         <h1 style="margin:0 0 16px;font-size:22px;line-height:30px;font-weight:600;letter-spacing:-.01em;color:#18181b">${escapeHtml(block.heading)}</h1>
         ${paragraphs}${button}${footnote}
       </td></tr>

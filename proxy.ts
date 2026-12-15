@@ -43,6 +43,6 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // Tout sauf l'API (protégée par ses propres contrôles), les assets et les fichiers statiques.
-    "/((?!api|_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|manifest.webmanifest|robots.txt).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|icon.svg|apple-icon|manifest.webmanifest|robots.txt).*)",
   ],
 };

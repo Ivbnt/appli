@@ -1,13 +1,21 @@
 import { APP_NAME } from "@/lib/brand";
 import { cn } from "@/lib/utils";
+import { SWAN_BODY, SWAN_EYE, SWAN_INK, SWAN_PAPER, SWAN_WATER } from "./swan";
 
-/** Monogramme : deux cercles qui se rejoignent. Sobre, sans symbole romantique. */
+/** Cygne noir sur tuile ivoire : lisible en thème clair comme en thème sombre. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" className={cn("size-7", className)}>
-      <rect width="64" height="64" rx="15" className="fill-primary" />
-      <circle cx="26" cy="32" r="11" fill="none" strokeWidth="3.5" className="stroke-primary-foreground" />
-      <circle cx="38" cy="32" r="11" fill="none" strokeWidth="3.5" strokeOpacity="0.55" className="stroke-primary-foreground" />
+      <rect width="64" height="64" rx="15" fill={SWAN_PAPER} />
+      <g transform="translate(5 3) scale(.56)">
+        <path d={SWAN_BODY} fill={SWAN_INK} />
+        <circle {...SWAN_EYE} fill={SWAN_PAPER} />
+        <g fill="none" stroke={SWAN_INK} strokeLinecap="round">
+          {SWAN_WATER.map(([d, width]) => (
+            <path key={d} d={d} strokeWidth={width} />
+          ))}
+        </g>
+      </g>
     </svg>
   );
 }
