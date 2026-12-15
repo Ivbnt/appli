@@ -6,8 +6,8 @@ export function TmdbMissing() {
   return (
     <EmptyState
       icon={KeyRound}
-      title="Catalogue de films non configuré"
-      description="Créez une clé gratuite sur themoviedb.org (Paramètres → API), puis renseignez MOVIE_API_KEY dans le fichier .env et redémarrez l'application."
+      title="Catalogue indisponible"
+      description="Le catalogue de films n'est pas disponible pour le moment. Vous pouvez toujours ajouter vos films à la main depuis « Nos films »."
     />
   );
 }

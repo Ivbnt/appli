@@ -21,7 +21,7 @@ const IMAGE = "https://image.tmdb.org/t/p";
 
 export class MovieApiUnavailable extends Error {
   constructor() {
-    super("Recherche de films indisponible : configurez MOVIE_API_KEY (clé TMDB) dans le fichier .env.");
+    super("La recherche de films n'est pas disponible pour le moment.");
   }
 }
 

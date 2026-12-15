@@ -55,7 +55,7 @@ export async function sendTestEmailAction(): Promise<ActionResult<{ delivered: b
     return { ok: true, data: { delivered: delivery.delivered, to: session.user.email } };
   } catch (error) {
     console.error("[email] e-mail de test non envoyé", error);
-    return { ok: false, error: `L'envoi a échoué : ${error instanceof Error ? error.message : "erreur inconnue"}. Vérifiez la configuration (EMAIL_PROVIDER, SMTP_URL…).` };
+    return { ok: false, error: "L'envoi de l'e-mail a échoué. Réessayez dans un instant." };
   }
 }
 

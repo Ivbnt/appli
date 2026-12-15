@@ -31,10 +31,8 @@ function ToggleRow({ title, description, checked, onChange }: { title: string; d
 
 export function NotificationSettings({
   initial,
-  emailConfigured,
 }: {
   initial: { emailNotifications: boolean; reminderEmails: boolean; defaultReminderMinutes: number | null };
-  emailConfigured: boolean;
 }) {
   const [prefs, setPrefs] = React.useState(initial);
 
@@ -50,12 +48,6 @@ export function NotificationSettings({
 
   return (
     <div className="flex flex-col gap-6">
-      {!emailConfigured && (
-        <p className="rounded-xl border border-warning/25 bg-warning-soft px-4 py-3 text-sm">
-          Aucun service d&apos;e-mail n&apos;est configuré (<code className="font-mono text-xs">EMAIL_PROVIDER=console</code>) : les e-mails sont seulement écrits dans les
-          journaux du serveur. Configurez <code className="font-mono text-xs">EMAIL_PROVIDER</code> pour les recevoir réellement.
-        </p>
-      )}
       <SettingsSection title="E-mails">
         <div className="divide-y divide-border">
           <ToggleRow
@@ -100,7 +92,7 @@ function TestEmailButton() {
           const result = await sendTestEmailAction();
           if (!result.ok) return void toast.error(result.error);
           if (result.data.delivered) toast.success(`E-mail envoyé à ${result.data.to}`, { description: "Pensez à regarder dans les indésirables." });
-          else toast.info("E-mail écrit dans les journaux du serveur", { description: "EMAIL_PROVIDER=console : rien n'est réellement envoyé." });
+          else toast.info("L'envoi d'e-mails n'est pas disponible pour le moment.");
         })
       }
     >

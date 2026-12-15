@@ -14,7 +14,7 @@ import { disconnectSpotifyAction, removePlaylistAction, setPlaylistAction } from
 import type { Playlist } from "@/server/services/playlist";
 
 const ERRORS: Record<string, string> = {
-  config: "Spotify n'est pas configuré : ajoutez SPOTIFY_CLIENT_ID et SPOTIFY_CLIENT_SECRET dans le fichier .env.",
+  config: "La connexion à Spotify n'est pas disponible pour le moment.",
   state: "La connexion à Spotify a expiré. Réessayez.",
   denied: "La connexion à Spotify a été annulée.",
   exchange: "Spotify n'a pas pu valider la connexion. Réessayez dans un instant.",
@@ -117,12 +117,7 @@ export function PlaylistView({
         </a>
       )}
     </div>
-  ) : (
-    <p className="rounded-2xl border border-border bg-surface-muted px-4 py-3 text-xs text-muted">
-      Pour afficher la liste détaillée des morceaux, configurez l&apos;API Spotify (<code className="font-mono">SPOTIFY_CLIENT_ID</code>,{" "}
-      <code className="font-mono">SPOTIFY_CLIENT_SECRET</code>). En attendant, le lecteur officiel de Spotify est utilisé.
-    </p>
-  );
+  ) : null;
 
   if (!playlist || changing) {
     return (

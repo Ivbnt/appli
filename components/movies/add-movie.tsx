@@ -189,11 +189,6 @@ export function AddMovie({
         </>
       ) : (
         <form id="manual-movie" onSubmit={submitManual} className="flex flex-col gap-4">
-          {!apiAvailable && (
-            <p className="rounded-xl border border-border bg-surface-muted px-3 py-2.5 text-xs text-muted">
-              La recherche automatique (affiches, résumés) nécessite une clé TMDB : <code className="font-mono">MOVIE_API_KEY</code> dans le fichier .env. En attendant, ajoutez vos films manuellement.
-            </p>
-          )}
           <Field label="Titre" htmlFor="movie-title" error={manualErrors.title}>
             <Input value={manual.title} onChange={(e) => setManual({ ...manual, title: e.target.value })} autoFocus maxLength={200} />
           </Field>
