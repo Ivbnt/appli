@@ -1,0 +1,4 @@
+# Scripts et fichiers Docker exécutés sous Linux : toujours en fins de ligne LF.
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf
