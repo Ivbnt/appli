@@ -9,5 +9,6 @@ export default async function NotificationSettingsPage() {
   const ctx = await requireWorkspace();
   const prefs = await db.one<{ emailNotifications: boolean; reminderEmails: boolean; defaultReminderMinutes: number | null }>(sql`
     SELECT email_notifications, reminder_emails, default_reminder_minutes FROM users WHERE id = ${ctx.user.id}`);
-  return <NotificationSettings initial={prefs} />;
+  const partnerName = ctx.partner ? (ctx.partner.name.split(/\s+/)[0] ?? ctx.partner.name) : null;
+  return <NotificationSettings initial={prefs} partnerName={partnerName} />;
 }

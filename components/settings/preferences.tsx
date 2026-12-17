@@ -31,8 +31,10 @@ function ToggleRow({ title, description, checked, onChange }: { title: string; d
 
 export function NotificationSettings({
   initial,
+  partnerName,
 }: {
   initial: { emailNotifications: boolean; reminderEmails: boolean; defaultReminderMinutes: number | null };
+  partnerName: string | null;
 }) {
   const [prefs, setPrefs] = React.useState(initial);
 
@@ -51,8 +53,8 @@ export function NotificationSettings({
       <SettingsSection title="E-mails">
         <div className="divide-y divide-border">
           <ToggleRow
-            title="Nouvelles de votre partenaire"
-            description="Quand votre partenaire vous confie une tâche, ajoute un événement au calendrier ou crée un voyage."
+            title={partnerName ? `Nouvelles de ${partnerName}` : "Nouvelles de l'espace"}
+            description={`Quand ${partnerName ?? "l'autre membre"} vous confie une tâche, ajoute un événement au calendrier ou crée un voyage.`}
             checked={prefs.emailNotifications}
             onChange={(v) => update({ emailNotifications: v })}
           />
