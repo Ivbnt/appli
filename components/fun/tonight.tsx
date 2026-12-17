@@ -86,12 +86,10 @@ export function Tonight({ initialActivities }: { initialActivities: Activity[] }
             </motion.div>
           )}
         </div>
-        {activities.length === 0 && <p className="mt-4 text-sm text-muted">Ajoutez quelques idées ci-dessous pour commencer.</p>}
       </section>
 
       <section>
-        <h3 className="text-heading mb-1">Vos idées</h3>
-        <p className="mb-4 text-sm text-muted">Le tirage se fait parmi cette liste.</p>
+        <h3 className="text-heading mb-4">Vos idées</h3>
         <ActivityPoolEditor activities={activities} pool="tonight" onChange={setActivities} />
       </section>
     </div>

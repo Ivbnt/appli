@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
-import { APP_TAGLINE } from "@/lib/brand";
 
 /** Mise en page des écrans hors application : connexion et choix du mot de passe. */
 export function AuthShell({ children }: { children: React.ReactNode }) {
@@ -12,7 +11,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         </Link>
       </header>
       <main className="mx-auto w-full max-w-[400px] flex-1">{children}</main>
-      <footer className="pb-safe mx-auto w-full max-w-[400px] py-8 text-center text-xs text-subtle">{APP_TAGLINE}</footer>
+      <div className="pb-safe py-8" />
     </div>
   );
 }

@@ -52,7 +52,6 @@ export function ReservationsView({ reservations, trips }: { reservations: Reserv
         <EmptyState
           icon={Ticket}
           title={tab === "upcoming" ? "Aucune réservation à venir" : "Aucune réservation passée"}
-          description="Billets de train, vols, hôtels, restaurants, concerts : gardez tout au même endroit, avec les documents."
           action={
             <Button onClick={() => setForm({ open: true, reservation: null })}>
               <Plus /> Ajouter une réservation

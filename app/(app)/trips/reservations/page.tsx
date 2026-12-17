@@ -18,7 +18,7 @@ export default async function ReservationsPage() {
   ]);
   return (
     <PageContainer>
-      <PageHeader title="Voyages" description="Billets et réservations, avec leurs documents.">
+      <PageHeader title="Voyages">
         <TabLinks
           items={[
             { href: "/trips", label: "Voyages", exact: true },

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 type EmptyStateProps = {
   icon: LucideIcon;
   title: string;
-  description: string;
+  description?: string;
   action?: React.ReactNode;
   className?: string;
   compact?: boolean;
@@ -24,7 +24,7 @@ export function EmptyState({ icon: Icon, title, description, action, className, 
         <Icon className="size-5 text-muted" strokeWidth={1.75} aria-hidden="true" />
       </div>
       <h3 className="text-heading">{title}</h3>
-      <p className="mt-1 max-w-sm text-sm text-muted">{description}</p>
+      {description && <p className="mt-1 max-w-sm text-sm text-muted">{description}</p>}
       {action && <div className="mt-6">{action}</div>}
     </div>
   );

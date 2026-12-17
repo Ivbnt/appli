@@ -14,7 +14,7 @@ export default async function TasksPage() {
 
   return (
     <PageContainer wide>
-      <PageHeader title="À faire" description="Tout ce que vous voulez faire, organiser ou ne pas oublier.">
+      <PageHeader title="À faire">
         <TabLinks
           items={[
             { href: "/tasks", label: "En cours", exact: true },

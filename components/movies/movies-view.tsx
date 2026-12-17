@@ -75,7 +75,6 @@ export function MoviesView({ initialMovies, stats, apiAvailable }: { initialMovi
         <EmptyState
           icon={Clapperboard}
           title={tab === "watchlist" ? "Aucun film pour le moment" : "Aucun film regardé"}
-          description={tab === "watchlist" ? "Ajoutez un film que vous aimeriez regarder ensemble." : "Les films que vous marquez comme regardés apparaîtront ici, avec vos notes."}
           action={
             <Button onClick={() => setAdding(true)}>
               <Plus /> Ajouter un film

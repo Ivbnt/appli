@@ -42,7 +42,6 @@ export default async function AlbumPage({ params }: PageProps<"/memories/albums/
           links={{ albumId: album.id }}
           albums={albums}
           emptyTitle="Cet album est vide"
-          emptyDescription="Importez des photos directement ici, ou ajoutez-en depuis la photothèque avec « Sélectionner »."
         />
       </Suspense>
     </div>

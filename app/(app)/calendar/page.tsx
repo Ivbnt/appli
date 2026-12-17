@@ -26,7 +26,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
 
   return (
     <PageContainer wide>
-      <PageHeader title="Calendrier" description="Rendez-vous, anniversaires, voyages et réservations, au même endroit." className="mb-6 sm:mb-8" />
+      <PageHeader title="Calendrier" className="mb-6 sm:mb-8" />
       <Suspense>
         <CalendarView
           view={view}

@@ -180,7 +180,6 @@ export function TripForm({ open, onOpenChange, trip }: { open: boolean; onOpenCh
             if (!destination) setDestination(r.address.split(",").slice(0, 2).join(",").trim());
           }}
         />
-        {coords && <p className="-mt-2 text-xs text-muted">Destination située sur la carte.</p>}
         <div className="grid grid-cols-2 gap-3">
           <Field label="Départ" htmlFor="trip-start" error={errors.startDate}>
             <DatePicker value={startDate} onChange={(v) => { setStartDate(v); if (v && endDate && endDate < v) setEndDate(v); }} clearable={false} />

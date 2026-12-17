@@ -146,7 +146,7 @@ export function ListDetail({ list, statuses, apiAvailable }: { list: MovieList; 
       {apiAvailable && <AddToList listId={list.id} existing={existing} onAdded={() => router.refresh()} />}
 
       {list.items.length === 0 ? (
-        <EmptyState icon={ListVideo} title="Liste vide" description="Cherchez un film ci-dessus, ou ajoutez-le depuis sa fiche avec « Ajouter à une liste »." compact />
+        <EmptyState icon={ListVideo} title="Liste vide" compact />
       ) : (
         <ol className="grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 sm:gap-x-5 md:grid-cols-5 xl:grid-cols-6">
           {list.items.map((item, index) => (

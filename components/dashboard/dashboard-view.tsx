@@ -131,7 +131,7 @@ export function DashboardView({ data, greeting, name, togetherSince }: { data: D
         <Tile index={1} className="flex flex-col p-6">
           <h2 className="text-heading">Aujourd&apos;hui</h2>
           <p className="text-sm text-muted">
-            {data.todayCount === 0 ? "Rien de prévu, profitez-en." : `${data.todayCount} événement${data.todayCount > 1 ? "s" : ""} aujourd'hui.`}
+            {data.todayCount === 0 ? "Rien de prévu." : `${data.todayCount} événement${data.todayCount > 1 ? "s" : ""} aujourd'hui.`}
           </p>
           <div className="mt-6 flex flex-1 flex-col gap-5">
             <div>
@@ -257,7 +257,7 @@ export function DashboardView({ data, greeting, name, togetherSince }: { data: D
           ) : (
             <div className="flex flex-col items-start p-6 sm:p-8">
               <Eyebrow icon={Images}>Dernier souvenir</Eyebrow>
-              <p className="mt-2 text-2xl font-semibold tracking-tight">Vos photos apparaîtront ici</p>
+              <p className="mt-2 text-2xl font-semibold tracking-tight">Aucune photo</p>
               <EmptyLine href="/memories?upload=1">Importer des photos</EmptyLine>
             </div>
           )}

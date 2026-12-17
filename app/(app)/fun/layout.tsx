@@ -4,7 +4,7 @@ import { TabLinks } from "@/components/ui/tabs";
 export default function FunLayout({ children }: LayoutProps<"/fun">) {
   return (
     <PageContainer>
-      <PageHeader title="Fun" description="Des jeux simples pour se découvrir encore, et des idées pour vos soirées.">
+      <PageHeader title="Fun">
         <TabLinks
           items={[
             { href: "/fun", label: "Tout", exact: true },

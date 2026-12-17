@@ -368,7 +368,6 @@ export function ReservationForm({
         <label className="flex items-center justify-between gap-3 rounded-xl border border-border px-3.5 py-3">
           <span>
             <span className="block text-sm font-medium">Ajouter au calendrier</span>
-            <span className="block text-xs text-muted">Avec un rappel par e-mail selon vos préférences.</span>
           </span>
           <Switch checked={draft.addToCalendar} onCheckedChange={(v) => set("addToCalendar", v)} aria-label="Ajouter au calendrier" />
         </label>

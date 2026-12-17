@@ -100,7 +100,6 @@ export function AlbumsView({ albums }: { albums: Album[] }) {
         <EmptyState
           icon={Images}
           title="Aucun album"
-          description="Regroupez vos photos par voyage, par saison ou par envie."
           action={
             <Button onClick={() => setCreating(true)}>
               <FolderPlus /> Créer un album

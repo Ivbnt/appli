@@ -24,7 +24,7 @@ export default async function FilmPage({ params }: PageProps<"/movies/film/[id]"
   } catch (error) {
     if (error instanceof Error && error.message === "TMDB 404") notFound();
     console.error("[movies:film]", error);
-    return <EmptyState icon={Film} title="Fiche indisponible" description="TMDB ne répond pas pour le moment. Réessayez dans un instant." />;
+    return <EmptyState icon={Film} title="Fiche indisponible" description="Le catalogue ne répond pas pour le moment. Réessayez dans un instant." />;
   }
   const [context, statuses] = await Promise.all([getFilmContext(ctx.workspace.id, id), statusByTmdb(ctx.workspace.id)]);
 

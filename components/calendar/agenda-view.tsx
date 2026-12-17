@@ -15,7 +15,7 @@ export function AgendaView({ occurrences, startDay, onOpen }: { occurrences: Occ
   const today = todayISO();
 
   if (days.length === 0) {
-    return <EmptyState icon={CalendarDays} title="Rien de prévu" description="Aucun événement dans les 60 prochains jours. Profitez-en pour planifier quelque chose." />;
+    return <EmptyState icon={CalendarDays} title="Rien de prévu" description="Aucun événement dans les 60 prochains jours." />;
   }
 
   return (

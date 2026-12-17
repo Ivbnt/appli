@@ -13,10 +13,10 @@ export default async function AccountSettingsPage() {
       <SettingsSection title="Profil">
         <ProfileForm name={ctx.user.name} avatarUrl={await fileUrl(ctx.user.avatarKey)} />
       </SettingsSection>
-      <SettingsSection title="Adresse e-mail" description="L'adresse avec laquelle vous vous connectez.">
+      <SettingsSection title="Adresse e-mail">
         <p className="text-sm font-medium">{ctx.user.email}</p>
       </SettingsSection>
-      <SettingsSection title="Mot de passe" description="Changer de mot de passe déconnecte vos autres appareils.">
+      <SettingsSection title="Mot de passe">
         <PasswordForm />
       </SettingsSection>
     </div>

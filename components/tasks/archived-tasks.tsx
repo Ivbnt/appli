@@ -17,7 +17,7 @@ export function ArchivedTasks({ tasks, categories }: { tasks: Task[]; categories
   const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
 
   if (items.length === 0) {
-    return <EmptyState icon={Archive} title="Aucune archive" description="Les tâches archivées apparaîtront ici. Vous pourrez les restaurer à tout moment." />;
+    return <EmptyState icon={Archive} title="Aucune archive" />;
   }
 
   const restore = async (task: Task) => {

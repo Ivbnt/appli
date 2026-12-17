@@ -75,7 +75,7 @@ export default async function ExplorePage({ searchParams }: PageProps<"/movies/e
       />
 
       {failed ? (
-        <EmptyState icon={SearchX} title="Le catalogue ne répond pas" description="TMDB est momentanément indisponible. Réessayez dans un instant." />
+        <EmptyState icon={SearchX} title="Le catalogue ne répond pas" description="Le catalogue ne répond pas pour le moment. Réessayez dans un instant." />
       ) : !data || data.results.length === 0 ? (
         <EmptyState icon={SearchX} title="Aucun film trouvé" description={q ? `Rien pour « ${q} ». Essayez un autre titre ou le titre original.` : "Essayez d'autres filtres."} />
       ) : (

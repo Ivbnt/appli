@@ -64,10 +64,10 @@ export function NotificationSettings({
           />
         </div>
       </SettingsSection>
-      <SettingsSection title="Tester l'envoi" description="Envoie un e-mail à votre adresse pour vérifier la configuration.">
+      <SettingsSection title="Tester l'envoi">
         <TestEmailButton />
       </SettingsSection>
-      <SettingsSection title="Rappel par défaut" description="Proposé à la création d'un événement, et utilisé pour les réservations.">
+      <SettingsSection title="Rappel par défaut">
         <div className="max-w-xs">
           <Select
             value={String(prefs.defaultReminderMinutes ?? "none")}
@@ -125,7 +125,7 @@ export function AppearanceSettings() {
   const mounted = useMounted();
 
   return (
-    <SettingsSection title="Thème" description="Le mode sombre a été conçu spécifiquement : contrastes, surfaces et couleurs ajustés.">
+    <SettingsSection title="Thème">
       <div role="radiogroup" aria-label="Thème" className="grid gap-3 sm:grid-cols-3">
         {THEMES.map(({ value, label, icon: Icon }) => {
           const active = mounted && theme === value;
@@ -169,7 +169,7 @@ export function PrivacySettings() {
 
   return (
     <div className="flex flex-col gap-6">
-      <SettingsSection title="Exporter vos données" description="Une archive ZIP avec toutes vos données (format JSON), vos photos originales et vos documents.">
+      <SettingsSection title="Exporter vos données">
         <a href="/api/export" className={buttonVariants({ variant: "secondary" })} download>
           <Download /> Télécharger l&apos;export
         </a>

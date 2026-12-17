@@ -17,7 +17,7 @@ export default async function TripsPage() {
   const ctx = await requireWorkspace();
   return (
     <PageContainer wide>
-      <PageHeader title="Voyages" description="Vos prochains départs et ceux qui restent en mémoire.">
+      <PageHeader title="Voyages">
         <TabLinks items={TRIP_TABS} />
       </PageHeader>
       <Suspense>

@@ -111,15 +111,13 @@ export function WhoOfUs({ questions: initial }: { questions: QuestionView[] }) {
             <Button variant="ghost" size="sm" className="mt-4" onClick={() => skip(current)} disabled={queue.length < 2}>
               <SkipForward /> Passer
             </Button>
-            {members.length < 2 && <p className="mt-2 text-xs text-muted">Les réponses se comparent dès que votre partenaire a joué.</p>}
           </motion.section>
         ) : visible.length > 0 ? (
           <motion.div key="done" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} className="rounded-3xl border border-border bg-surface p-8 text-center">
             <p className="text-heading">Vous avez répondu à toutes les questions.</p>
-            <p className="mt-1 text-sm text-muted">Ajoutez-en de nouvelles ci-dessous pour continuer.</p>
           </motion.div>
         ) : (
-          <EmptyState icon={Users} title="Aucune question" description="Ajoutez vos propres questions « Qui est le plus susceptible de… »" />
+          <EmptyState icon={Users} title="Aucune question" />
         )}
       </AnimatePresence>
 

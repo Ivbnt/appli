@@ -163,7 +163,6 @@ export function TimelineView({
         <EmptyState
           icon={Flag}
           title="Votre histoire commence ici"
-          description="Ajoutez les moments importants : une première rencontre, un premier voyage, un emménagement…"
           action={
             <Button onClick={() => setForm({ open: true, milestone: null })}>
               <Plus /> Ajouter un moment

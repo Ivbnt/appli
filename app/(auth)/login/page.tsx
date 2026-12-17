@@ -17,7 +17,6 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <AuthCard
       title="Bon retour"
-      description="Connectez-vous à votre espace."
     >
       <LoginForm next={nextPath} />
     </AuthCard>

@@ -4,7 +4,7 @@ import { TabLinks } from "@/components/ui/tabs";
 export default function MemoriesLayout({ children }: LayoutProps<"/memories">) {
   return (
     <PageContainer wide>
-      <PageHeader title="Souvenirs" description="Vos photos et les moments qui comptent.">
+      <PageHeader title="Souvenirs">
         <TabLinks
           items={[
             { href: "/memories", label: "Photos", exact: true },

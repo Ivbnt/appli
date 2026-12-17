@@ -21,7 +21,7 @@ export default async function ArchivedTasksPage({ searchParams }: PageProps<"/ta
 
   return (
     <PageContainer>
-      <PageHeader title="À faire" description="Les tâches archivées, restaurables à tout moment.">
+      <PageHeader title="À faire">
         <TabLinks
           items={[
             { href: "/tasks", label: "En cours", exact: true },

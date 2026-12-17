@@ -26,7 +26,7 @@ export function PhotoLibrary({
   links = {},
   albums,
   emptyTitle = "Aucune photo pour le moment",
-  emptyDescription = "Importez vos photos préférées : elles restent privées et visibles par vous deux uniquement.",
+  emptyDescription,
   toolbarExtra,
 }: {
   initialPhotos: Photo[];
@@ -200,7 +200,6 @@ export function PhotoLibrary({
               <Button onClick={() => fileInput.current?.click()}>
                 <ImagePlus /> Importer des photos
               </Button>
-              <span className="hidden text-xs text-subtle sm:block">ou glissez-les directement sur la page</span>
             </div>
           }
         />

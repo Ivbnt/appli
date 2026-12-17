@@ -4,7 +4,7 @@ import { TabLinks } from "@/components/ui/tabs";
 export default function MoviesLayout({ children }: LayoutProps<"/movies">) {
   return (
     <PageContainer wide>
-      <PageHeader title="Films" description="Explorez tous les films, tenez votre journal, notez et faites vos listes.">
+      <PageHeader title="Films">
         <TabLinks
           items={[
             { href: "/movies", label: "Nos films", exact: true },

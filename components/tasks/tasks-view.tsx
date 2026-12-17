@@ -258,16 +258,12 @@ export function TasksView({ initialTasks, categories }: { initialTasks: Task[]; 
             />
           </div>
         </div>
-        {sort !== "manual" && view === "board" && (
-          <p className="text-xs text-muted">Le glisser-déposer est disponible en « Ordre manuel ».</p>
-        )}
       </div>
 
       {tasks.length === 0 ? (
         <EmptyState
           icon={CheckSquare}
           title="Rien à faire pour le moment"
-          description="Notez ici ce que vous voulez faire ensemble : réservations, recettes, achats, idées…"
           action={
             <Button onClick={() => setEditor({ open: true, task: null })}>
               <Plus /> Nouvelle tâche

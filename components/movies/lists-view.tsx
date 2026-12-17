@@ -46,7 +46,6 @@ export function ListsView({ lists }: { lists: MovieListSummary[] }) {
         <EmptyState
           icon={ListVideo}
           title="Aucune liste pour le moment"
-          description="Rassemblez vos films par thème : « Films de Noël », « Nos classiques », « Top 10 à deux »…"
           action={
             <Button onClick={() => setCreating(true)}>
               <Plus /> Créer une liste

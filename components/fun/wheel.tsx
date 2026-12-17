@@ -125,8 +125,7 @@ export function Wheel({ initialActivities }: { initialActivities: Activity[] }) 
       </div>
 
       <section className="w-full">
-        <h3 className="text-heading mb-1">Activités de la roue</h3>
-        <p className="mb-4 text-sm text-muted">Personnalisez les cases de la roue.</p>
+        <h3 className="text-heading mb-4">Activités de la roue</h3>
         <ActivityPoolEditor activities={activities} pool="wheel" onChange={setActivities} />
       </section>
     </div>

@@ -68,7 +68,6 @@ export function TripsView({ trips }: { trips: TripSummary[] }) {
         <EmptyState
           icon={Plane}
           title="Aucun voyage pour le moment"
-          description="Préparez votre prochain départ : transports, hébergement, restaurants et activités au même endroit."
           action={
             <Button onClick={() => setCreating(true)}>
               <Plus /> Planifier un voyage

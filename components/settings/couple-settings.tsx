@@ -39,7 +39,7 @@ export function CoupleSettings({
 
   return (
     <div className="flex flex-col gap-6">
-      <SettingsSection title="Membres" description="Les deux comptes qui partagent cet espace.">
+      <SettingsSection title="Membres">
         <ul className="flex flex-col gap-3">
           {members.map((member) => (
             <li key={member.id} className="flex items-center gap-3">

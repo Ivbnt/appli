@@ -14,7 +14,7 @@ export default async function PlaylistPage() {
   const [playlist, connection] = await Promise.all([getPlaylist(ctx.workspace.id), getConnection(ctx.workspace.id)]);
   return (
     <PageContainer>
-      <PageHeader title="Playlist" description="La bande-son de votre histoire." />
+      <PageHeader title="Playlist" />
       <Suspense>
         <PlaylistView
           playlist={playlist}

@@ -186,7 +186,6 @@ export function PlacesView({
             className="mx-2"
             icon={MapIcon}
             title="Aucun lieu pour le moment"
-            description="Ajoutez les endroits où vous êtes allés et ceux que vous voulez découvrir."
             action={
               <Button onClick={() => setEditor({ open: true, place: null })}>
                 <Plus /> Ajouter un lieu

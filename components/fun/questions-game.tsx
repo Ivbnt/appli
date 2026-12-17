@@ -53,7 +53,6 @@ export function QuestionsGame() {
             { value: "list", label: "Toutes les questions" },
           ]}
         />
-        <p className="text-sm text-muted">Montez en intensité, niveau après niveau.</p>
       </div>
 
       {mode === "draw" ? (

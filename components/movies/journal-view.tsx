@@ -69,7 +69,6 @@ export function JournalView({ logs, stats }: { logs: LogEntry[]; stats: JournalS
         <EmptyState
           icon={NotebookPen}
           title="Votre journal est vide"
-          description="Ouvrez la fiche d'un film et cliquez sur « J'ai vu ce film » pour garder une trace de chaque séance, avec votre note."
           action={
             <Link href="/movies/explore" className={buttonVariants()}>
               Explorer les films

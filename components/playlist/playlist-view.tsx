@@ -126,8 +126,7 @@ export function PlaylistView({
           <span className="mb-5 flex size-11 items-center justify-center rounded-xl bg-surface-muted">
             <Music2 className="size-5 text-muted" />
           </span>
-          <h2 className="text-heading">{changing ? "Changer de playlist" : "Votre playlist commune"}</h2>
-          <p className="mt-1 mb-6 text-sm text-muted">Collez le lien de la playlist que vous partagez sur Spotify.</p>
+          <h2 className="text-heading mb-6">{changing ? "Changer de playlist" : "Votre playlist commune"}</h2>
           <PlaylistForm onDone={() => setChanging(false)} />
           {changing && (
             <Button variant="ghost" className="mt-2" onClick={() => setChanging(false)}>
